@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>광고 문자 수신거부 | 진지환</title>
+  <style>
+    :root{color-scheme:light;--green:#497a24;--ink:#1f2937;--muted:#616b76;--line:#dfe5d9}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f5f7f2;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all}
+    main{max-width:490px;margin:0 auto;padding:52px 20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 24px;box-shadow:0 8px 28px #1f293709}
+    h1{font-size:26px;line-height:1.35;margin:0 0 12px;letter-spacing:-.035em}
+    p{margin:0 0 20px;font-size:15px}
+    label{display:block;margin-bottom:8px;font-size:14px;font-weight:700}
+    input{display:block;width:100%;border:1px solid #b8c1b4;border-radius:10px;padding:13px 14px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
+    input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #87ab65;outline-offset:3px}
+    .help{font-size:13px;color:var(--muted);margin:7px 0 20px}
+    button{width:100%;border:0;background:var(--green);color:#fff;min-height:52px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.65;cursor:wait}
+    .status{font-size:14px;margin:12px 0 0;min-height:0;color:#a02424}
+    .notice{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:12px;color:var(--muted)}
+    .notice p{font-size:12px;margin:8px 0;overflow-wrap:anywhere}
+    summary{cursor:pointer;font-weight:600}
+    a{color:var(--green)}
+    .footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+    #done{border:1px solid #d6e6c9;background:#f5f9f1;border-radius:12px;padding:16px}
+    #done h2{font-size:19px;margin:0 0 7px;color:var(--green)}
+    #done p{margin:0}
+    [hidden]{display:none!important}
+    @media(max-width:420px){main{padding:32px 16px}.card{padding:26px 20px}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">광고 문자 수신거부</h1>
+      <p>진지환(매일공부매니저)의 광고 문자를 더 이상 받지 않으시려면, 문자를 받으신 휴대전화 번호를 입력해 주세요.</p>
+      <form id="unsubscribeForm" action="https://formspree.io/f/mqpzkljd" method="POST">
+        <input type="hidden" name="신청구분" value="광고 문자 수신거부">
+        <input type="hidden" name="subject" value="[수신거부] 광고 문자 수신거부 접수">
+        <input type="hidden" name="_subject" value="[수신거부] 광고 문자 수신거부 접수">
+        <label for="phone">수신거부할 휴대전화 번호</label>
+        <input id="phone" name="수신거부 연락처" type="tel" inputmode="tel" autocomplete="tel-national" required
+               pattern="01[016789][0-9]{3,4}[0-9]{4}|01[016789]-[0-9]{3,4}-[0-9]{4}" placeholder="010-1234-5678" aria-describedby="phoneHelp">
+        <p class="help" id="phoneHelp">별도 이용료 또는 회원가입 없이 신청할 수 있습니다.</p>
+        <button type="submit" id="submitBtn">광고 문자 수신거부 신청</button>
+        <p id="error" class="status" role="alert" hidden></p>
+      </form>
+      <div id="done" role="status" tabindex="-1" hidden>
+        <h2>수신거부 요청이 접수되었습니다.</h2>
+        <p>입력하신 번호를 확인하여 광고 문자 발송 대상에서 제외하고 처리 결과를 안내드리겠습니다.</p>
+      </div>
+      <div class="notice">
+        <details>
+          <summary>개인정보 처리 안내</summary>
+          <p>수집 항목: 수신거부 대상 휴대전화 번호, 신청 내역 및 접수 시각. 이용 목적: 광고 문자 수신거부 처리·확인 및 재발송 방지. 수신거부 기록은 광고 발송 제외에 필요한 기간 동안 최소한의 범위로 분리 관리합니다.</p>
+          <p>접수 정보는 HTTPS를 통해 Formspree(미국)로 전송되어 처리됩니다. 국외 처리 및 보유에 관한 자세한 사항은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요. 이 양식 이용을 원하지 않거나 접수 오류가 있는 경우 아래 이메일로 수신거부를 요청하실 수 있습니다.</p>
+        </details>
+        <p>수신거부 문의: <a href="mailto:maegongmae@gmail.com">maegongmae@gmail.com</a></p>
+      </div>
+    </section>
+    <p class="footer">진지환 · 매일공부매니저</p>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById('unsubscribeForm');
+      const phone = document.getElementById('phone');
+      const button = document.getElementById('submitBtn');
+      const error = document.getElementById('error');
+      const done = document.getElementById('done');
+      const getNormalized = value => {
+        let number = value.trim().replace(/[^0-9]/g, '');
+        if (number.startsWith('82')) number = '0' + number.slice(2).replace(/^0/, '');
+        return number;
+      };
+      phone.addEventListener('input', () => {
+        phone.setCustomValidity('');
+        error.hidden = true;
+        const raw = getNormalized(phone.value);
+        if (/^01[016789][0-9]{7,8}$/.test(raw)) {
+          phone.value = raw.replace(/^(01[016789])([0-9]{3,4})([0-9]{4})$/, '$1-$2-$3');
+        }
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const number = getNormalized(phone.value);
+        if (!/^01[016789][0-9]{7,8}$/.test(number)) {
+          phone.setCustomValidity('정확한 휴대전화 번호를 입력해 주세요.');
+          phone.reportValidity();
+          return;
+        }
+        phone.value = number.replace(/^(01[016789])([0-9]{3,4})([0-9]{4})$/, '$1-$2-$3');
+        error.hidden = true;
+        button.disabled = true;
+        button.textContent = '접수 중…';
+        try {
+          const response = await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'},credentials:'omit'});
+          if (!response.ok) throw new Error('Submission failed');
+          form.hidden = true;
+          form.reset();
+          done.hidden = false;
+          done.focus();
+        } catch (e) {
+          error.textContent = '접수하지 못했습니다. 다시 시도해 주세요. 계속 오류가 발생하면 아래 이메일로 요청해 주세요.';
+          error.hidden = false;
+          button.disabled = false;
+          button.textContent = '광고 문자 수신거부 신청';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
