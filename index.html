@@ -29,7 +29,7 @@
     html{scroll-behavior:smooth}
     body{
       margin:0;
-      padding-bottom:92px;
+      padding-bottom:130px;
       font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
       color:var(--text);
       background:linear-gradient(180deg,#f9fcf3 0%,#fff 18%,#f8fbf2 100%);
@@ -544,6 +544,24 @@
     }
     .sticky-inner{max-width:var(--max);margin:0 auto}
     .sticky-inner .btn{width:100%}
+    .sticky-trial{
+      position:relative;min-width:0;display:flex;align-items:stretch;
+    }
+    .sticky-slots{
+      position:absolute;left:50%;bottom:calc(100% + 9px);
+      transform:translateX(-50%);z-index:1;pointer-events:none;
+      display:block;padding:5px 12px;border-radius:9px;
+      background:#365326;color:#fff;
+      font-size:12px;font-weight:900;line-height:1.4;white-space:nowrap;
+      box-shadow:0 3px 8px rgba(31,41,55,.16);
+    }
+    .sticky-slots::after{
+      content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+      border:6px solid transparent;border-top-color:#365326;border-bottom:0;
+    }
+    @media(max-width:340px){
+      .sticky-slots{font-size:11px;padding:4px 9px}
+    }
 
     /* form modal */
     .modal{
@@ -1145,7 +1163,11 @@
 
   <div class="sticky-bar">
     <div class="sticky-inner">
-      <button type="button" class="btn btn-primary" onclick="openFormModal('trial')">시범과외 신청</button>
+      <div class="sticky-trial">
+        <!-- 실제 정규과외 모집 가능 인원이 변경되면 아래 숫자를 수정하세요. -->
+        <span class="sticky-slots" id="stickySlots">남은 수업 자리: <span id="remainingSlots">3</span>개</span>
+        <button type="button" class="btn btn-primary" aria-describedby="stickySlots" onclick="openFormModal('trial')">시범과외 신청</button>
+      </div>
       <button type="button" class="btn btn-secondary" onclick="openFormModal('consult')">무료 문자 상담</button>
     </div>
   </div>
