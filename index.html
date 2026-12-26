@@ -601,13 +601,19 @@
       border:1px solid #d9dee7;border-radius:12px;background:#fff;font:inherit;
     }
     .form-label textarea{min-height:92px;resize:vertical}
-    .agree{
-      display:flex;gap:8px;align-items:flex-start;padding:11px;
-      border:1px solid var(--line);border-radius:11px;background:#f8fafc;
-      color:var(--muted);font-size:11.5px;line-height:1.52;
-    }
-    .agree input{margin-top:3px}
-    .agree a{text-decoration:underline;text-underline-offset:3px}
+    .consent-group{border:1px solid var(--line);border-radius:11px;background:#f8fafc;padding:8px 10px;display:grid;gap:2px}
+    .agree{display:flex;gap:7px;align-items:flex-start;margin:0;padding:6px 2px;color:#374151;font-size:9.5px;line-height:1.6;cursor:pointer}
+    .agree input{flex:none;width:15px;height:15px;margin:0;accent-color:#689d30;cursor:pointer}
+    .agree span{flex:1;min-width:0}
+    .agree-all{font-size:13px;font-weight:800;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px}
+    .consent-note,.consent-links{font-size:9.5px;line-height:1.6;color:#374151;margin:2px 0 0;padding:1px 2px}
+    .consent-links a{text-decoration:underline;text-underline-offset:2px;color:#365c20;display:inline-block;margin-right:9px;padding:3px 0}
+    .visit-record-management{margin:12px auto 0;max-width:580px;font-size:11px;line-height:1.6;color:#374151;text-align:center}
+    .visit-record-management p{font-size:11px;margin:5px 0}
+    .visit-record-management summary{font-weight:700;color:#365c20;cursor:pointer;text-decoration:underline;padding:4px}
+    .visit-record-controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:5px 0}
+    .visit-record-controls button{font:inherit;font-weight:700;padding:6px 8px;color:#365c20;background:#fff;border:1px solid #98bc75;border-radius:7px;cursor:pointer}
+    .visit-record-controls button:disabled{opacity:.5;cursor:default}
     .form-submit{
       width:100%;min-height:51px;border:0;border-radius:999px;
       background:linear-gradient(135deg,var(--green),#c4e97a);
@@ -1154,6 +1160,19 @@
           <a href="privacy.html">개인정보처리방침</a>
           <a href="service-policy.html">서비스 이용 및 환불 기준</a>
         </div>
+        <div class="visit-record-management">
+          <p>서비스 개선을 위해 이 브라우저에 방문·영상 이용 통계 요약을 최대 30일 저장합니다. 신청 시 선택 동의한 경우에만 함께 전송합니다.</p>
+          <details id="visit-record-management">
+            <summary>방문 기록 관리</summary>
+            <p>이 브라우저의 기록을 삭제하거나 수집을 중지할 수 있습니다.</p>
+            <div class="visit-record-controls">
+              <button id="visitRecordStop" type="button">기록 중지 및 삭제</button>
+              <button id="visitRecordClear" type="button">기록만 삭제</button>
+              <button id="visitRecordResume" type="button">기록 다시 시작</button>
+            </div>
+            <p id="visitRecordStatus" role="status" aria-live="polite"></p>
+          </details>
+        </div>
 
         <p style="margin-top:9px;color:#9ca3af">Copyright © 2026 매일공부매니저. All Rights Reserved.</p>
       </div>
@@ -1224,21 +1243,22 @@
             </label>
           </details>
 
-          <label class="agree">
-            <input type="checkbox" name="개인정보 수집·이용 동의" value="동의" required>
-            <span>
-              [필수] 시범과외 및 문자 상담 일정 조율과 안내를 위한 개인정보 수집·이용에 동의합니다.
-              <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기</a>
-            </span>
-          </label>
-
-          <label class="agree">
-            <input type="checkbox" name="국외 처리 안내 동의" value="동의" required>
-            <span>
-              [필수] 신청폼 접수를 위해 Formspree를 통해 입력 정보가 국외에서 처리되는 것에 동의합니다.
-              <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기</a>
-            </span>
-          </label>
+          <div class="consent-group">
+            <label class="agree agree-all">
+              <input id="allApplyConsent" type="checkbox">
+              <span>모두 동의</span>
+            </label>
+            <label class="agree">
+              <input id="overseasApplyConsent" type="checkbox" name="국외 처리 안내 동의" value="동의" required>
+              <span>[필수] 신청폼 접수를 위해 Formspree를 통해 신청 정보가 국외에서 처리되는 것에 동의합니다.</span>
+            </label>
+            <label class="agree">
+              <input id="usageAnalyticsConsent" type="checkbox" name="이용 통계 제공 동의" value="동의">
+              <span>[선택] 서비스 개선을 위한 방문 및 영상 시청 등 이용 통계 제공에 동의합니다.</span>
+            </label>
+            <p class="consent-note">신청 정보는 상담·시범과외 안내를 위해 처리합니다. 선택 동의한 이용 통계는 신청 정보와 함께 Formspree(미국)에 전송되며, 동의하지 않아도 신청할 수 있습니다.</p>
+            <div class="consent-links"><a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침 보기</a><a id="formVisitSettings" href="#visit-record-management">방문 기록 관리</a></div>
+          </div>
 
           <button id="trialSubmitBtn" type="submit" class="form-submit">
             시범과외 신청하기
@@ -1447,6 +1467,10 @@ document.querySelectorAll('.review-slider-section').forEach((section) => {
       try {
         const submittedMode = requestMode;
         const data = new FormData(form);
+        // Optional summary is attached to this submission only; no independent analytics request.
+        if (document.getElementById('usageAnalyticsConsent').checked) {
+          try { applicantAnalytics.append(data); } catch (_) { /* Never block a real application. */ }
+        }
         // 광고 URL에 포함된 UTM만 접수 내역에 별도 필드로 보관합니다.
         const campaignParams = new URLSearchParams(window.location.search);
         for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']) {
@@ -1477,6 +1501,143 @@ document.querySelectorAll('.review-slider-section').forEach((section) => {
         submitBtn.textContent = requestCopy[requestMode].button;
       }
     });
+
+    // Applicant-only analytics. Browser-local aggregates; no identifiers or extra network request.
+    const applicantAnalytics = (() => {
+      const KEY = 'mgm_applicant_visit_v1', PREF = 'mgm_applicant_visit_pref_v1';
+      const TTL = 30 * 86400000, SESSION_GAP = 30 * 60000;
+      const video = document.querySelector('.hero-vsl-player video');
+      const optional = document.getElementById('usageAnalyticsConsent');
+      const all = document.getElementById('allApplyConsent');
+      const required = document.getElementById('overseasApplyConsent');
+      const status = document.getElementById('visitRecordStatus');
+      let storageOK = true, enabled = true, paused = false, record = null;
+      let startClock = performance.now(), tick = startClock;
+      let foreground = 0, visible = document.visibilityState === 'visible';
+      let starts = 0, rangeBase = 0, watch = 0, watchPct = 0, scroll = 0;
+      let savedElapsed = 0, savedForeground = 0, savedStarts = 0, savedWatch = 0;
+      const get = k => { try { return localStorage.getItem(k); } catch (_) { storageOK = false; return null; } };
+      const put = (k,v) => { try { localStorage.setItem(k,v); } catch (_) { storageOK = false; } };
+      const remove = k => { try { localStorage.removeItem(k); } catch (_) { storageOK = false; } };
+      const read = () => { try { const r = JSON.parse(get(KEY) || 'null'); return r && Number.isFinite(r.firstAt) && Date.now() - r.firstAt < TTL && Date.now() >= r.firstAt ? r : null; } catch (_) { return null; } };
+      function source() {
+        const p = new URLSearchParams(location.search);
+        const known = (k, allowed) => { const v = (p.get(k)||'').toLowerCase(); return allowed.includes(v) ? v : v ? 'other' : ''; };
+        const digits = k => { const v = p.get(k)||''; return /^\d{1,40}$/.test(v) ? v : ''; };
+        let platform = known('utm_source',['ig','instagram','fb','facebook','an','audience_network','threads','whatsapp','msg','messenger','google','naver','kakao','youtube','yt','direct']);
+        if (!platform) { try { const host = new URL(document.referrer).hostname.toLowerCase(); platform = /(^|\.)instagram\.com$/.test(host) ? 'ig' : /(^|\.)facebook\.com$/.test(host) ? 'fb' : /(^|\.)google\.[a-z.]+$/.test(host) ? 'google' : /(^|\.)naver\.com$/.test(host) ? 'naver' : host && host !== location.hostname ? 'other_referral' : 'direct_or_internal'; } catch (_) { platform = 'direct_or_internal'; } }
+        return {source:platform,medium:known('utm_medium',['paid','social','cpc','organic','referral','email','sms','display','paid_social']),campaign:digits('utm_campaign')||digits('utm_id'),ad:digits('utm_content'),adset:digits('utm_term'),content:known('utm_content',['link_in_bio','bio'])};
+      }
+      function blank(now) { const src = source(); return {firstAt:now,lastAt:now,lastActive:now,visits:1,firstSource:src,lastSource:src,elapsed:0,foreground:0,starts:0,watch:0,watchPct:0,scroll:0,complete:false}; }
+      function rangeSeconds() { let total = 0; try { if(video) for(let i=0;i<video.played.length;i++) total += Math.max(0, video.played.end(i)-video.played.start(i)); } catch (_) {} return total; }
+      function resetPage() { startClock = tick = performance.now(); visible = document.visibilityState === 'visible'; foreground = starts = watch = watchPct = scroll = savedElapsed = savedForeground = savedStarts = savedWatch = 0; rangeBase = rangeSeconds(); }
+      function initialize() {
+        if (!enabled || paused) return;
+        const now = Date.now(), prior = read();
+        if (prior) {
+          record = prior;
+          if (now - (record.lastActive || record.lastAt) >= SESSION_GAP) record.visits += 1;
+          record.lastAt = now; record.lastActive = now; record.lastSource = source();
+        } else record = blank(now);
+        put(KEY, JSON.stringify(record));
+      }
+      function updateClock() { const next = performance.now(); if (visible) foreground += Math.max(0,next-tick); tick = next; visible = document.visibilityState === 'visible'; }
+      function observe() {
+        if (paused || !enabled || !record) return;
+        updateClock();
+        const current = Math.max(0,rangeSeconds()-rangeBase);
+        watch = Math.max(watch,current);
+        if (video && Number.isFinite(video.duration) && video.duration > 0) watchPct = Math.max(watchPct,Math.min(100,100*watch/video.duration));
+        const root = document.documentElement;
+        if(root.scrollHeight>0) scroll = Math.max(scroll, Math.min(100,100*(Math.max(0,window.scrollY)+window.innerHeight)/root.scrollHeight));
+      }
+      function flush() {
+        if (!enabled || paused || !record) return;
+        if (get(PREF)==='off') { enabled=false; paused=true; record=null; sync(); return; }
+        const now = Date.now();
+        if (now-record.firstAt >= TTL) { remove(KEY); resetPage(); record=blank(now); }
+        observe();
+        const latest=read();
+        if (latest && latest.firstAt===record.firstAt) record=latest;
+        const elapsed=Math.max(0,performance.now()-startClock);
+        record.elapsed += Math.max(0,elapsed-savedElapsed);
+        record.foreground += Math.max(0,foreground-savedForeground);
+        record.starts += Math.max(0,starts-savedStarts);
+        record.watch += Math.max(0,watch-savedWatch);
+        record.watchPct = Math.max(record.watchPct,watchPct);
+        record.scroll = Math.max(record.scroll,scroll);
+        record.complete = record.complete || watchPct>=95;
+        if(visible) record.lastActive=now;
+        savedElapsed=elapsed; savedForeground=foreground; savedStarts=starts; savedWatch=watch;
+        put(KEY,JSON.stringify(record));
+      }
+      function clientInfo() {
+        const ua=navigator.userAgent||'';
+        const tablet=/iPad|Tablet|PlayBook/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+        const phone=!tablet&&/Android|iPhone|iPod|Mobile/i.test(ua);
+        const os=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&tablet)?'iOS/iPadOS':/Windows/i.test(ua)?'Windows':/Macintosh|Mac OS/i.test(ua)?'macOS':/Linux/i.test(ua)?'Linux':'기타';
+        const browser=/Instagram/i.test(ua)?'Instagram 인앱':/FBAN|FBAV|FB_IAB/i.test(ua)?'Facebook 인앱':/KAKAOTALK/i.test(ua)?'KakaoTalk 인앱':/Edg|Edge/i.test(ua)?'Edge':/SamsungBrowser/i.test(ua)?'Samsung Internet':/OPR|Opera/i.test(ua)?'Opera':/Firefox|FxiOS/i.test(ua)?'Firefox':/Chrome|CriOS/i.test(ua)?'Chrome':/Safari/i.test(ua)?'Safari':'기타';
+        return {os,browser,device:tablet?'태블릿':phone?'스마트폰':'PC/기타',screen:Math.round(screen.width)+'×'+Math.round(screen.height)};
+      }
+      const date = t => new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false});
+      const sec = v => String(Math.max(0,Math.round(v)));
+      function append(data) {
+        if (!optional.checked || !enabled || paused || !record || get(PREF)==='off') return;
+        flush(); if(!record) return;
+        const c=clientInfo(); const totalElapsed=record.elapsed;
+        const values={
+          '통계_범위':storageOK?'현재 브라우저(최대 30일)':'현재 페이지(저장 불가)',
+          '통계_첫 방문 시각(KST)':date(record.firstAt),'통계_최근 페이지 접속 시각(KST)':date(record.lastAt),
+          '통계_방문 횟수(30분 기준)':record.visits,'통계_첫 방문부터 신청까지(초)':sec((Date.now()-record.firstAt)/1000),
+          '통계_현재 페이지 체류(초)':sec((performance.now()-startClock)/1000),'통계_현재 페이지 활성(초)':sec(foreground/1000),
+          '통계_누적 페이지 체류(초)':sec(totalElapsed/1000),'통계_누적 페이지 활성(초)':sec(record.foreground/1000),
+          '통계_현재 최대 스크롤(%)':sec(scroll),'통계_누적 최대 스크롤(%)':sec(record.scroll),
+          '통계_영상 재생 여부':record.starts>0||record.watch>0?'예':'아니오','통계_현재 영상 재생 횟수(재개 포함)':starts,'통계_누적 영상 재생 횟수(재개 포함)':record.starts,
+          '통계_현재 영상 실재생(초)':sec(watch),'통계_누적 영상 실재생(초)':sec(record.watch),'통계_현재 영상 시청률(%)':sec(watchPct),
+          '통계_최고 영상 시청률(%)':sec(record.watchPct),'통계_영상 95% 이상 재생':record.complete?'예':'아니오',
+          '통계_브라우저':c.browser,'통계_운영체제':c.os,'통계_기기 유형':c.device,'통계_화면 크기(CSS px)':c.screen
+        };
+        for (const [prefix,s] of [['통계_첫 유입',record.firstSource],['통계_현재 유입',source()]]) {
+          if(!s) continue;
+          for(const [field,key] of [['source','source'],['medium','medium'],['campaign','campaign'],['ad','ad'],['adset','adset'],['content','content']]) if(s[key]) values[prefix+'_'+field]=s[key];
+        }
+        for(const [k,v] of Object.entries(values)) data.set(k,String(v));
+      }
+      function sync() {
+        optional.disabled=!enabled||paused;
+        if(optional.disabled) optional.checked=false;
+        all.checked=required.checked&&(optional.disabled||optional.checked);
+        all.indeterminate=required.checked!==optional.checked&&!optional.disabled;
+        document.getElementById('visitRecordStop').disabled=!enabled;
+        document.getElementById('visitRecordClear').disabled=!enabled||paused;
+        document.getElementById('visitRecordResume').disabled=enabled&&!paused;
+        status.textContent=!enabled?'기록이 중지되어 있습니다.':paused?'기존 기록을 삭제했습니다. 다음 방문부터 기록하거나 지금 다시 시작할 수 있습니다.':storageOK?'이 브라우저에서 방문 요약을 기록 중입니다.':'브라우저 저장이 제한되어 이 페이지에서만 기록합니다.';
+      }
+      function stop() { enabled=false; paused=true; record=null; put(PREF,'off'); remove(KEY); resetPage(); sync(); }
+      function clear() { paused=true; record=null; remove(KEY); resetPage(); sync(); }
+      function resume() { enabled=true; paused=false; remove(PREF); resetPage(); initialize(); sync(); }
+      enabled=get(PREF)!=='off';
+      if(enabled) initialize(); else {paused=true;remove(KEY);}
+      if(video) {
+        video.addEventListener('play',()=>{if(enabled&&!paused){starts++;flush();}});
+        for(const e of ['timeupdate','seeking','seeked','pause','ended']) video.addEventListener(e,observe);
+      }
+      window.addEventListener('scroll',observe,{passive:true});
+      document.addEventListener('visibilitychange',()=>{flush();});
+      window.addEventListener('pagehide',flush);
+      window.addEventListener('pageshow',()=>{if(enabled&&!paused)observe();});
+      window.addEventListener('storage',e=>{if(e.key===PREF&&e.newValue==='off'){enabled=false;paused=true;record=null;sync();}else if(e.key===KEY&&e.newValue===null){paused=true;record=null;sync();}});
+      setInterval(()=>{if(visible) flush();},15000);
+      document.getElementById('visitRecordStop').addEventListener('click',stop);
+      document.getElementById('visitRecordClear').addEventListener('click',clear);
+      document.getElementById('visitRecordResume').addEventListener('click',resume);
+      document.getElementById('formVisitSettings').addEventListener('click',()=>{closeFormModal();document.getElementById('visit-record-management').open=true;});
+      all.addEventListener('change',()=>{required.checked=all.checked;if(!optional.disabled)optional.checked=all.checked;sync();});
+      required.addEventListener('change',sync); optional.addEventListener('change',sync);
+      form.addEventListener('reset',()=>queueMicrotask(sync));
+      observe(); sync();
+      return {append};
+    })();
 
     // VSL analytics: count each milestone once per page load and keep form values out of pixel events.
     const vslAnalytics = (() => {
