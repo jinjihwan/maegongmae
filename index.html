@@ -1467,6 +1467,7 @@ document.querySelectorAll('.review-slider-section').forEach((section) => {
         // 정상 접수 후에만 Lead를 1회 전송합니다. 입력 개인정보는 이벤트 매개변수로 보내지 않습니다.
         try {
           if (typeof window.fbq === 'function') window.fbq('track', 'Lead', {content_name: requestCopy[submittedMode].type});
+          vslAnalytics.recordLead();
         } catch (_) { /* Tracking must not interfere with confirmed form submission. */ }
       } catch(err) {
         errorBox.style.display = 'block';
@@ -1476,6 +1477,64 @@ document.querySelectorAll('.review-slider-section').forEach((section) => {
         submitBtn.textContent = requestCopy[requestMode].button;
       }
     });
+
+    // VSL analytics: count each milestone once per page load and keep form values out of pixel events.
+    const vslAnalytics = (() => {
+      const video = document.querySelector('.hero-vsl-player video');
+      if (!video) return { recordLead: () => {} };
+      const sent = new Set();
+      let started = false;
+      const emit = name => {
+        if (sent.has(name) || typeof window.fbq !== 'function') return;
+        try {
+          window.fbq('trackCustom', name, { video_name: 'maegongmae_intro' });
+          sent.add(name);
+        } catch (_) { /* Measurement must never break playback or submission. */ }
+      };
+      const start = () => {
+        started = true;
+        emit('VSL_Start');
+      };
+      const playedFraction = () => {
+        const duration = video.duration;
+        if (!Number.isFinite(duration) || duration <= 0) return 0;
+        let watched = 0;
+        const ranges = video.played;
+        for (let i = 0; i < ranges.length; i++) {
+          watched += Math.max(0, Math.min(duration, ranges.end(i)) - Math.max(0, ranges.start(i)));
+        }
+        return Math.min(1, watched / duration);
+      };
+      const progress = () => {
+        if (!started) return;
+        const fraction = playedFraction();
+        for (const threshold of [25, 50, 75, 95]) {
+          if (fraction >= threshold / 100) emit('VSL_' + threshold);
+        }
+      };
+      video.addEventListener('playing', start);
+      for (const event of ['timeupdate', 'pause', 'seeked']) video.addEventListener(event, progress);
+      video.addEventListener('ended', () => {
+        progress();
+        // Reaching the end after watching at least 95% avoids counting a simple seek as completion.
+        if (started && playedFraction() >= 0.95) emit('VSL_Complete');
+      });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) {
+            emit('VSL_Visible');
+            observer.disconnect();
+          }
+        }, { threshold: 0.5 });
+        observer.observe(video);
+      }
+      return {
+        recordLead: () => {
+          progress();
+          emit(started ? 'VSL_LeadAfterStart' : 'VSL_LeadWithoutStart');
+        }
+      };
+    })();
   </script>
 </body>
 </html>
