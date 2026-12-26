@@ -608,11 +608,11 @@
     .agree-all{font-size:13px;font-weight:800;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px}
     .consent-note,.consent-links{font-size:9.5px;line-height:1.6;color:#374151;margin:2px 0 0;padding:1px 2px}
     .consent-links a{text-decoration:underline;text-underline-offset:2px;color:#365c20;display:inline-block;margin-right:9px;padding:3px 0}
-    .visit-record-management{margin:12px auto 0;max-width:580px;font-size:11px;line-height:1.6;color:#374151;text-align:center}
+    .visit-record-management{margin:12px auto 0;max-width:580px;font-size:11px;line-height:1.6;color:#6b7280;text-align:center}
     .visit-record-management p{font-size:11px;margin:5px 0}
-    .visit-record-management summary{font-weight:700;color:#365c20;cursor:pointer;text-decoration:underline;padding:4px}
+    .visit-record-management summary{font-weight:700;color:#6b7280;cursor:pointer;text-decoration:underline;padding:4px}
     .visit-record-controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:5px 0}
-    .visit-record-controls button{font:inherit;font-weight:700;padding:6px 8px;color:#365c20;background:#fff;border:1px solid #98bc75;border-radius:7px;cursor:pointer}
+    .visit-record-controls button{font:inherit;font-weight:700;padding:6px 8px;color:#4b5563;background:#fff;border:1px solid #d1d5db;border-radius:7px;cursor:pointer}
     .visit-record-controls button:disabled{opacity:.5;cursor:default}
     .form-submit{
       width:100%;min-height:51px;border:0;border-radius:999px;
@@ -1256,7 +1256,7 @@
               <input id="usageAnalyticsConsent" type="checkbox" name="이용 통계 제공 동의" value="동의">
               <span>[선택] 서비스 개선을 위한 홈페이지 이용 통계 제공에 동의합니다.</span>
             </label>
-            <div class="consent-links"><a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침 보기</a><a id="formVisitSettings" href="#visit-record-management">방문 기록 관리</a></div>
+            <div class="consent-links"><a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침 보기</a></div>
           </div>
 
           <button id="trialSubmitBtn" type="submit" class="form-submit">
@@ -1630,7 +1630,6 @@ document.querySelectorAll('.review-slider-section').forEach((section) => {
       document.getElementById('visitRecordStop').addEventListener('click',stop);
       document.getElementById('visitRecordClear').addEventListener('click',clear);
       document.getElementById('visitRecordResume').addEventListener('click',resume);
-      document.getElementById('formVisitSettings').addEventListener('click',()=>{closeFormModal();document.getElementById('visit-record-management').open=true;});
       all.addEventListener('change',()=>{required.checked=all.checked;if(!optional.disabled)optional.checked=all.checked;sync();});
       required.addEventListener('change',sync); optional.addEventListener('change',sync);
       form.addEventListener('reset',()=>queueMicrotask(sync));
